@@ -1,10 +1,13 @@
 import React, { useEffect, useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { startInterview, submitAnswer } from "../api/interviewApi";
+import Navbar from "../components/Navbar";
+import InterviewCard from "../components/InterviewCard";
 
 function Interview() {
+  const navigate = useNavigate();
   const [question, setQuestion] = useState("");
   const [history, setHistory] = useState([]);
-  const [report, setReport] = useState(null);
   const [questionNumber, setQuestionNumber] = useState(1);
   const [isRecording, setIsRecording] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -13,6 +16,8 @@ function Interview() {
   const audioChunksRef = useRef([]);
   const streamRef = useRef(null);
 
+  // Run once on mount for interview bootstrap.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     startInterviewFlow();
     return cleanup;
@@ -98,12 +103,18 @@ function Interview() {
       final_score: response.data.final_score
     };
 
-    setHistory((prev) => [...prev, entry]);
+    const updatedHistory = [...history, entry];
+    setHistory(updatedHistory);
     stopMicrophone();
     setIsLoading(false);
 
     if (response.data.interview_complete) {
-      setReport(response.data.final_report);
+      navigate("/report", {
+        state: {
+          report: response.data.final_report,
+          history: updatedHistory
+        }
+      });
       return;
     }
 
@@ -122,130 +133,46 @@ function Interview() {
     }
   };
 
-  if (report) {
-    return (
-      <div style={container}>
-        <div style={card}>
-          <h2>Interview Completed 🎉</h2>
-          <h3>Overall Score: {report.overall_score}</h3>
-
-          <div style={reportBox}>
-            <p><strong>Average Clarity:</strong> {report.average_clarity}</p>
-            <p><strong>Average Fluency:</strong> {report.average_fluency}</p>
-            <p><strong>Average Relevance:</strong> {report.average_relevance}</p>
-            <p><strong>Average Confidence:</strong> {report.average_confidence}</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div style={container}>
-      <div style={card}>
-        <h2 style={{ marginBottom: 10 }}>AI Interview System</h2>
-        <h3 style={{ color: "#555" }}>Question {questionNumber}</h3>
+    <div className="min-h-screen bg-slate-50">
+      <Navbar />
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-8">
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+          <p className="text-xs uppercase tracking-wide text-slate-500">Question {questionNumber}</p>
+          <h1 className="mt-3 text-2xl font-semibold leading-relaxed text-slate-900 md:text-3xl">
+            {question || "Loading first question..."}
+          </h1>
 
-        <p style={questionStyle}>{question}</p>
-
-        {isRecording && (
-          <div style={recordingBadge}>
-            🎤 Recording...
-          </div>
-        )}
-
-        {isLoading && (
-          <div style={loadingStyle}>
-            Evaluating response...
-          </div>
-        )}
-
-        <div style={{ marginTop: 30 }}>
-          {history.map((item, index) => (
-            <div key={index} style={answerCard}>
-              <h4>Question {index + 1}</h4>
-              <p><strong>Your Answer:</strong> {item.transcript}</p>
-
-              <div style={scoreRow}>
-                <span>Clarity: {item.clarity?.toFixed(2)}</span>
-                <span>Fluency: {item.fluency?.toFixed(2)}</span>
-                <span>Relevance: {item.relevance?.toFixed(2)}</span>
-                <span>Confidence: {item.confidence?.toFixed(2)}</span>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {isRecording && (
+              <div className="inline-flex items-center gap-2 rounded-full bg-red-50 px-4 py-2 text-sm font-semibold text-red-600">
+                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-red-500" />
+                Recording...
               </div>
-
-              <h4 style={{ marginTop: 8 }}>
-                Final Score: {item.final_score?.toFixed(2)}
-              </h4>
+            )}
+            {!isRecording && isLoading && (
+              <div className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700">
+                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-indigo-500" />
+                Evaluating...
+              </div>
+            )}
             </div>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-lg font-semibold text-slate-900">Interview History</h2>
+          {history.length === 0 && (
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">
+              Your responses and scores will appear here after each answer.
+            </div>
+          )}
+          {history.map((item, index) => (
+            <InterviewCard key={index} item={item} index={index} />
           ))}
-        </div>
-      </div>
+        </section>
+      </main>
     </div>
   );
 }
-
-const container = {
-  minHeight: "100vh",
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center",
-  background: "linear-gradient(135deg, #eef2f7, #dfe9f3)",
-  padding: 20
-};
-
-const card = {
-  background: "white",
-  padding: 40,
-  borderRadius: 16,
-  width: "100%",
-  maxWidth: 800,
-  boxShadow: "0 10px 30px rgba(0,0,0,0.08)"
-};
-
-const questionStyle = {
-  fontSize: 20,
-  marginTop: 10,
-  marginBottom: 20,
-  fontWeight: 500
-};
-
-const recordingBadge = {
-  background: "#ff4d4f",
-  color: "white",
-  padding: "8px 16px",
-  borderRadius: 20,
-  display: "inline-block",
-  fontWeight: "bold",
-  animation: "pulse 1s infinite"
-};
-
-const loadingStyle = {
-  marginTop: 10,
-  color: "#555",
-  fontStyle: "italic"
-};
-
-const answerCard = {
-  background: "#f8f9fb",
-  padding: 20,
-  borderRadius: 12,
-  marginBottom: 15,
-  border: "1px solid #e6e9ef"
-};
-
-const scoreRow = {
-  display: "flex",
-  justifyContent: "space-between",
-  marginTop: 10,
-  fontSize: 14,
-  color: "#555"
-};
-
-const reportBox = {
-  background: "#f8f9fb",
-  padding: 20,
-  borderRadius: 12,
-  marginTop: 20
-};
 
 export default Interview;
