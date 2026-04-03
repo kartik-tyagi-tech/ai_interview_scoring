@@ -1,3 +1,10 @@
+import os
+import sys
+
+# Ensure project root is importable when running this file directly.
+if os.path.dirname(os.path.dirname(os.path.abspath(__file__))) not in sys.path:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from question_bank import get_question
 from interview.adaptive_logic import determine_next_difficulty
 from evaluation.evaluate_communication import evaluate_answer

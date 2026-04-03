@@ -1,4 +1,11 @@
 from fastapi import APIRouter, UploadFile, File
+import os
+import sys
+
+# Ensure project root is importable when running this file directly.
+if os.path.dirname(os.path.dirname(os.path.abspath(__file__))) not in sys.path:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from backend.app.services.interview_session import InterviewSession
 from backend.app.services.asr_service import transcribe_audio_bytes
 import numpy as np

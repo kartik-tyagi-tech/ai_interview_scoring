@@ -3,11 +3,9 @@ import joblib
 import os
 
 # Go up 3 levels to reach project root (ai_interview_scoring)
-BASE_DIR = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "../../../")
-)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-fusion_model_path = os.path.join(BASE_DIR, "models", "fusion_model.pkl")
+fusion_model_path = os.path.join(BASE_DIR, "..", "..", "models", "fusion_model.pkl")
 
 print("Loading Fusion Model From:", fusion_model_path)
 

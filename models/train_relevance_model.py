@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import numpy as np
 import joblib
@@ -6,7 +7,9 @@ from sklearn.model_selection import train_test_split
 from xgboost import XGBRegressor
 from sklearn.metrics import mean_squared_error
 
-df = pd.read_csv("../data/raw/communication_dataset.csv")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+df = pd.read_csv(os.path.join(BASE_DIR, "data", "raw", "communication_dataset.csv"))
 
 X_text = df["answer_text"].tolist()
 y = df["relevance"].values / 5.0  # scale
@@ -32,4 +35,4 @@ preds = model.predict(X_test)
 rmse = np.sqrt(mean_squared_error(y_test * 5, preds * 5))
 print("Relevance RMSE:", round(rmse, 3))
 
-joblib.dump(model, "relevance_model.pkl")
+joblib.dump(model, os.path.join(BASE_DIR, "models", "relevance_model.pkl"))

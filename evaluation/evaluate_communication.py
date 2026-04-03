@@ -1,7 +1,12 @@
 import os
+import sys
 import joblib
 import numpy as np
 from sentence_transformers import SentenceTransformer
+
+# Ensure project root is importable when running this file directly.
+if os.path.dirname(os.path.dirname(os.path.abspath(__file__))) not in sys.path:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from features.fluency_features import extract_fluency_features
 

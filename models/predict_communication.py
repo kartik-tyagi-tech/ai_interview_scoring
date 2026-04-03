@@ -1,12 +1,21 @@
+import os
+import sys
 import joblib
 import numpy as np
 from sentence_transformers import SentenceTransformer
 from scipy.special import expit
+
+# Ensure project root is importable when running this file directly.
+if os.path.dirname(os.path.dirname(os.path.abspath(__file__))) not in sys.path:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from features.fluency_features import extract_fluency_features
 
-clarity_model = joblib.load("clarity_model.pkl")
-relevance_model = joblib.load("relevance_model.pkl")
-fluency_model = joblib.load("fluency_model.pkl")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+clarity_model = joblib.load(os.path.join(BASE_DIR, "models", "clarity_model.pkl"))
+relevance_model = joblib.load(os.path.join(BASE_DIR, "models", "relevance_model.pkl"))
+fluency_model = joblib.load(os.path.join(BASE_DIR, "models", "fluency_model.pkl"))
 
 sbert = SentenceTransformer("all-MiniLM-L6-v2")
 

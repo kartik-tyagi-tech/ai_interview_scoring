@@ -1,4 +1,11 @@
+import os
+import sys
 import numpy as np
+
+# Ensure project root is importable when running this file directly.
+if os.path.dirname(os.path.dirname(os.path.abspath(__file__))) not in sys.path:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from reporting.skill_gap_analyzer import classify_gap
 
 def generate_final_report(all_scores):

@@ -65,9 +65,9 @@ df = pd.DataFrame(rows, columns=[
 import os
 
 # Get absolute path of current file
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-output_path = os.path.join(BASE_DIR, "fusion_dataset.csv")
+output_path = os.path.join(BASE_DIR, "processed", "fusion_dataset.csv")
 
 df.to_csv(output_path, index=False)
 
