@@ -1,0 +1,50 @@
+{
+    "date": "2026-02-27 19:26:39.722250",
+    "average_clarity": 3.7,
+    "average_fluency": 4.32,
+    "average_relevance": 4.02,
+    "average_confidence": 3.8,
+    "final_interview_score": 3.56,
+    "details": [
+        {
+            "question": "Difference between array and stack?",
+            "clarity": 3.8816049098968506,
+            "fluency": 4.316630840301514,
+            "relevance": 3.8192286491394043,
+            "confidence": 4.0,
+            "final_score": 3.6786797046661377
+        },
+        {
+            "question": "Difference between hashmap and queue?",
+            "clarity": 4.302819728851318,
+            "fluency": 4.316630840301514,
+            "relevance": 4.5196075439453125,
+            "confidence": 4.0,
+            "final_score": 3.7117180824279785
+        },
+        {
+            "question": "Difference between list and queue?",
+            "clarity": 4.210425853729248,
+            "fluency": 4.316630840301514,
+            "relevance": 4.736231803894043,
+            "confidence": 4.0,
+            "final_score": 3.722864866256714
+        },
+        {
+            "question": "Difference between stack and queue?",
+            "clarity": 3.580235242843628,
+            "fluency": 4.316630840301514,
+            "relevance": 3.879199504852295,
+            "confidence": 3.5,
+            "final_score": 3.7310051918029785
+        },
+        {
+            "question": "Explain how a linked list works.",
+            "clarity": 2.5021767616271973,
+            "fluency": 4.316630840301514,
+            "relevance": 3.166490077972412,
+            "confidence": 3.5,
+            "final_score": 2.975113868713379
+        }
+    ]
+}

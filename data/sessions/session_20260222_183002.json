@@ -1,0 +1,44 @@
+{
+    "date": "2026-02-22 18:30:02.226677",
+    "average_clarity": 2.83,
+    "average_fluency": 3.29,
+    "average_relevance": 3.25,
+    "overall_score": 3.11,
+    "details": [
+        {
+            "question": "Difference between list and queue?",
+            "clarity": 2.340463161468506,
+            "fluency": 3.3007261753082275,
+            "relevance": 3.0515828132629395,
+            "overall": 2.86497677564621
+        },
+        {
+            "question": "What is an object?",
+            "clarity": 1.400097131729126,
+            "fluency": 1.0,
+            "relevance": 2.0367910861968994,
+            "overall": 1.554750430583954
+        },
+        {
+            "question": "What is an array?",
+            "clarity": 3.477773666381836,
+            "fluency": 3.3007261753082275,
+            "relevance": 3.7310216426849365,
+            "overall": 3.5348109841346744
+        },
+        {
+            "question": "Difference between array and stack?",
+            "clarity": 3.3830270767211914,
+            "fluency": 4.316630840301514,
+            "relevance": 3.708645820617676,
+            "overall": 3.7466755151748656
+        },
+        {
+            "question": "Difference between hashmap and queue?",
+            "clarity": 3.5503625869750977,
+            "fluency": 4.518957614898682,
+            "relevance": 3.703561782836914,
+            "overall": 3.8537910223007206
+        }
+    ]
+}

@@ -1,0 +1,44 @@
+{
+    "date": "2026-02-22 11:40:37.136649",
+    "average_clarity": 1.31,
+    "average_fluency": 1.45,
+    "average_relevance": 1.34,
+    "overall_score": 1.35,
+    "details": [
+        {
+            "question": "Explain how a linked list works.",
+            "clarity": 1.0,
+            "fluency": 1.0,
+            "relevance": 1.0,
+            "overall": 1.0
+        },
+        {
+            "question": "What is an object?",
+            "clarity": 1.0,
+            "fluency": 1.0,
+            "relevance": 1.0,
+            "overall": 1.0
+        },
+        {
+            "question": "What is a queue?",
+            "clarity": 1.0,
+            "fluency": 1.0,
+            "relevance": 1.0,
+            "overall": 1.0
+        },
+        {
+            "question": "What is a stack?",
+            "clarity": 2.5289955139160156,
+            "fluency": 3.225489854812622,
+            "relevance": 2.6914689540863037,
+            "overall": 2.7681084752082823
+        },
+        {
+            "question": "What is a map?",
+            "clarity": 1.0,
+            "fluency": 1.0,
+            "relevance": 1.0,
+            "overall": 1.0
+        }
+    ]
+}

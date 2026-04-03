@@ -1,0 +1,50 @@
+{
+    "date": "2026-02-23 22:30:19.860980",
+    "average_clarity": 1.33,
+    "average_fluency": 1.6,
+    "average_relevance": 1.7,
+    "average_confidence": 1.0,
+    "overall_score": 1.47,
+    "details": [
+        {
+            "question": "Explain how a linked list works.",
+            "clarity": 1.8602240085601807,
+            "fluency": 2.5070013999938965,
+            "relevance": 2.4669909477233887,
+            "confidence": 1.0,
+            "overall": 2.0729143142700197
+        },
+        {
+            "question": "What is a queue?",
+            "clarity": 1.794996738433838,
+            "fluency": 2.5070013999938965,
+            "relevance": 3.0371694564819336,
+            "confidence": 1.0,
+            "overall": 2.2529086112976073
+        },
+        {
+            "question": "What is a map?",
+            "clarity": 1.0,
+            "fluency": 1.0,
+            "relevance": 1.0,
+            "confidence": 1.0,
+            "overall": 0.9999999999999999
+        },
+        {
+            "question": "What is a stack?",
+            "clarity": 1.0,
+            "fluency": 1.0,
+            "relevance": 1.0,
+            "confidence": 1.0,
+            "overall": 0.9999999999999999
+        },
+        {
+            "question": "What is a hashmap?",
+            "clarity": 1.0,
+            "fluency": 1.0,
+            "relevance": 1.0,
+            "confidence": 1.0,
+            "overall": 0.9999999999999999
+        }
+    ]
+}
