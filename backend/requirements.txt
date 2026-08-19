@@ -1,0 +1,25 @@
+# Core API
+fastapi
+uvicorn[standard]
+
+# ML & NLP
+openai-whisper
+sentence-transformers
+scikit-learn
+xgboost
+joblib
+numpy
+scipy
+pandas
+
+# Grammar checking
+language-tool-python
+
+# Audio processing (ffmpeg must be installed separately as a system dependency)
+# On Windows: winget install FFmpeg
+
+# HTTP client (used by frontend API calls indirectly)
+httpx
+
+# Development / Testing
+pytest

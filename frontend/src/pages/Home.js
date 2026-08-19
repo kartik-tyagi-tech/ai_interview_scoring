@@ -22,10 +22,10 @@ function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-[#030712] text-slate-200">
       <Navbar />
       <Hero
-        onStartPractice={() => navigate("/practice")}
+        onStartPractice={() => navigate("/setup")}
         onViewDemo={() => navigate("/demo")}
       />
 

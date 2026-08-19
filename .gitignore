@@ -22,9 +22,33 @@ node_modules/
 .DS_Store
 Thumbs.db
 
-# Data / Models (optional but recommended)
+# Local databases
+*.db
+
+# Local session data / recordings
+data/sessions/
+*.wav
+*.mp3
+*.m4a
+*.webm
+
+# Large archives
+*.zip
+
+# Model artifacts
 *.pkl
-*.csv
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Research generated figures/presentation output
+research/ppt_figures/
+research/presentation/
+
+# Raw research datasets
+data/raw/
+
+# Generated research artifacts
+research/*.pptx
+research/ppt_figures/
+research/presentation/

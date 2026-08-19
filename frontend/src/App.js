@@ -6,13 +6,16 @@ import Interview from "./pages/Interview";
 import Report from "./pages/Report";
 import Demo from "./pages/Demo";
 
+import DomainSelect from "./pages/DomainSelect";
+
 function App() {
   return (
     <Router>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/setup" element={<DomainSelect />} />
         <Route path="/practice" element={<Interview />} />
-        <Route path="/interview" element={<Navigate to="/practice" replace />} />
+        <Route path="/interview" element={<Navigate to="/setup" replace />} />
         <Route path="/demo" element={<Demo />} />
         <Route path="/report" element={<Report />} />
       </Routes>

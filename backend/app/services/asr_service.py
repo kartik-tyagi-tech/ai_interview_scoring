@@ -4,19 +4,22 @@ import os
 import subprocess
 import numpy as np
 import scipy.io.wavfile as wav
+import shutil
+import time
 
-# Use same model as terminal version
-whisper_model = whisper.load_model("medium")
+# Use base model for 10x faster CPU inference without losing much accuracy
+whisper_model = whisper.load_model("base")
 
 def transcribe_audio_bytes(audio_bytes):
     # 1. Save incoming WebM
-    with tempfile.NamedTemporaryFile(delete=False, suffix=".webm") as temp_webm:
+    temp_webm = tempfile.NamedTemporaryFile(delete=False, suffix=".webm")
+    temp_wav = temp_webm.name.replace(".webm", ".wav")
+    
+    try:
         temp_webm.write(audio_bytes)
-        temp_webm.flush()
+        temp_webm.close() # Close to allow ffmpeg to read
 
         # 2. Convert to WAV using ffmpeg (16kHz mono)
-        temp_wav = temp_webm.name.replace(".webm", ".wav")
-
         subprocess.run([
             "ffmpeg",
             "-y",
@@ -28,6 +31,15 @@ def transcribe_audio_bytes(audio_bytes):
 
         print("Converted WAV exists:", os.path.exists(temp_wav))
         print("WAV file size:", os.path.getsize(temp_wav) if os.path.exists(temp_wav) else 0)
+
+        # 2b. Backup the WAV file for permanent Research / WER evaluation
+        BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+        audio_log_dir = os.path.join(BASE_DIR, "data", "sessions", "audio_logs")
+        os.makedirs(audio_log_dir, exist_ok=True)
+        
+        archive_wav = os.path.join(audio_log_dir, f"recording_{int(time.time())}.wav")
+        shutil.copy(temp_wav, archive_wav)
+        print(f"✅ Audio permanently archived for research at: {archive_wav}")
 
         # 3. Read WAV like terminal version
         sample_rate, audio = wav.read(temp_wav)
@@ -46,11 +58,13 @@ def transcribe_audio_bytes(audio_bytes):
 
         transcript = result["text"].strip()
 
-    # Cleanup
-    os.remove(temp_webm.name)
-    if os.path.exists(temp_wav):
-        os.remove(temp_wav)
+        print("TRANSCRIPT:", transcript)
 
-    print("TRANSCRIPT:", transcript)
+        return transcript, audio, archive_wav
 
-    return transcript, audio
+    finally:
+        # 5. Cleanup guaranteed to run even if ml exception occurs
+        if os.path.exists(temp_webm.name):
+            os.remove(temp_webm.name)
+        if os.path.exists(temp_wav):
+            os.remove(temp_wav)

@@ -1,0 +1,194 @@
+.
+  .gitignore
+  package-lock.json
+  package.json
+  tree.txt
+  voice_test.py
+.\.idea
+  .gitignore
+  ai_interview_scoring.iml
+  misc.xml
+  modules.xml
+  vcs.xml
+  workspace.xml
+.\.idea\inspectionProfiles
+  profiles_settings.xml
+  Project_Default.xml
+.\.pytest_cache
+  .gitignore
+  CACHEDIR.TAG
+  README.md
+.\.pytest_cache\v
+
+.\.pytest_cache\v\cache
+  lastfailed
+  nodeids
+.\asr
+  voice_interface.py
+.\backend
+  requirements.txt
+.\backend\app
+  database.py
+  main.py
+.\backend\app\models
+
+.\backend\app\routes
+  evaluation.py
+  interview.py
+.\backend\app\schemas
+  interview_schema.py
+.\backend\app\services
+  asr_service.py
+  interview_session.py
+.\backend\app\utils
+
+.\config
+  settings.py
+  __init__.py
+.\data
+  interviews.db
+.\data\processed
+  fusion_dataset.csv
+  generate_fusion_dataset.py
+.\data\raw
+  communication_dataset.csv
+.\data\sessions
+
+.\data\sessions\audio_logs
+  recording_1775501181.wav
+  recording_1775501196.wav
+  recording_1775501214.wav
+  recording_1775501222.wav
+  recording_1775501230.wav
+  recording_1775502069.wav
+  recording_1775502095.wav
+  recording_1775502111.wav
+  recording_1775502120.wav
+  recording_1775502130.wav
+.\evaluation
+  clarity.py
+  evaluate_communication.py
+  fluency.py
+  relevance.py
+.\evaluation\.idea
+  evaluation.iml
+  misc.xml
+  modules.xml
+  workspace.xml
+.\evaluation\.idea\inspectionProfiles
+  profiles_settings.xml
+  Project_Default.xml
+.\features
+  fluency_features.py
+.\frontend
+  .gitignore
+  package-lock.json
+  package.json
+  postcss.config.js
+  README.md
+  tailwind.config.js
+.\frontend\build
+  asset-manifest.json
+  favicon.ico
+  index.html
+  logo192.png
+  logo512.png
+  manifest.json
+  robots.txt
+.\frontend\build\static
+
+.\frontend\build\static\css
+  main.5e2cc8d8.css
+  main.5e2cc8d8.css.map
+.\frontend\build\static\js
+  main.331c0f8d.js
+  main.331c0f8d.js.LICENSE.txt
+  main.331c0f8d.js.map
+.\frontend\public
+  favicon.ico
+  index.html
+  logo192.png
+  logo512.png
+  manifest.json
+  robots.txt
+.\frontend\src
+  App.css
+  App.js
+  index.css
+  index.js
+.\frontend\src\api
+  interviewApi.js
+.\frontend\src\components
+  FeatureCard.js
+  Hero.js
+  InterviewCard.js
+  Navbar.js
+  ReportView.js
+.\frontend\src\context
+
+.\frontend\src\hooks
+
+.\frontend\src\pages
+  Demo.js
+  DomainSelect.js
+  Home.js
+  Interview.js
+  Report.js
+.\frontend\src\utils
+
+.\interview
+  adaptive_logic.py
+  interview_engine.py
+.\interview\data
+
+.\interview\data\sessions
+  session_20260222_114037.json
+.\models
+  ablation_study.py
+  analyze_fusion_model.py
+  clarity_model.pkl
+  communication_model.pkl
+  fluency_model.pkl
+  fusion_model.pkl
+  predict_communication.py
+  relevance_model.pkl
+  shap_analysis.py
+  statistical_test.py
+  text_baseline_model.pkl
+  training_data_clean.csv
+  training_data_raw.csv
+  train_clarity_model.py
+  train_fluency_model.py
+  train_fusion_model.py
+  train_relevance_model.py
+  train_text_baseline.py
+.\models\analysis
+  shap_bar.png
+  shap_summary.png
+.\notebooks
+
+.\question_bank
+  questions_behavioral.py
+  questions_dbms.py
+  questions_dsa.py
+  questions_oop.py
+  questions_sysdesign.py
+  __init__.py
+.\reporting
+  report_generator.py
+  skill_gap_analyzer.py
+.\research
+  benchmark_correlation.py
+  benchmark_results.txt
+  correlation_heatmap.png
+  kfold_validation.py
+  measure_wer.py
+  plot_metrics.py
+  read_results.py
+  score_distribution.png
+.\scripts
+  fix_dataset.py
+  generate_dataset.py
+  train_fusion_model_basic_rf.py
+.\utils
+

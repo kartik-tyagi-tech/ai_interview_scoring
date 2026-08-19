@@ -2,9 +2,9 @@ import React from "react";
 
 function FeatureCard({ title, description }) {
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
-      <p className="mt-3 text-sm leading-6 text-slate-600">{description}</p>
+    <article className="rounded border border-white/5 bg-white/5 p-6 transition duration-300 hover:bg-white/10 hover:border-indigo-500/30">
+      <h3 className="text-lg font-mono font-semibold tracking-tight text-white">{title}</h3>
+      <p className="mt-3 text-sm leading-6 text-slate-400">{description}</p>
     </article>
   );
 }

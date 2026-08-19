@@ -20,7 +20,9 @@ function Demo() {
         fluency: 3.9,
         relevance: 4.3,
         confidence: 3.6,
-        final_score: 4.0
+        final_score: 4.0,
+        feedback: ["Improve answer structure (definition -> explanation -> example)"],
+        strengths: ["Strong relevance to the topic", "Clear voice delivery"]
       },
       {
         question: "Difference between stack and queue?",
@@ -30,7 +32,9 @@ function Demo() {
         fluency: 4.0,
         relevance: 4.4,
         confidence: 3.8,
-        final_score: 4.1
+        final_score: 4.1,
+        feedback: [],
+        strengths: ["Excellent comparison format", "Good articulation"]
       },
       {
         question: "How does HashMap work internally?",
@@ -40,7 +44,9 @@ function Demo() {
         fluency: 3.8,
         relevance: 4.5,
         confidence: 3.7,
-        final_score: 4.0
+        final_score: 4.0,
+        feedback: ["Could be slightly more concise in explaining collision resolution"],
+        strengths: ["Highly accurate technical details", "Confident delivery"]
       }
     ],
     []
